@@ -1,0 +1,30 @@
+name: Device report / Отчёт о совместимости
+description: Does it work with your adapter and AirPods? This helps a lot!
+labels: [compatibility]
+body:
+  - type: input
+    id: adapter
+    attributes: {label: Bluetooth adapter and chip / Адаптер и чип, placeholder: "TP-Link UB500 (Realtek RTL8761B)"}
+    validations: {required: true}
+  - type: dropdown
+    id: model
+    attributes:
+      label: AirPods model
+      options: [AirPods Pro 3, AirPods Pro 2, AirPods Pro, AirPods 4 (ANC), AirPods Max, Beats, Other]
+    validations: {required: true}
+  - type: input
+    id: windows
+    attributes: {label: Windows version, placeholder: "Windows 10 22H2"}
+    validations: {required: true}
+  - type: checkboxes
+    id: result
+    attributes:
+      label: What worked / Что заработало
+      options:
+        - label: Connection / подключение
+        - label: Battery / заряд
+        - label: Listening modes / режимы шумоподавления
+        - label: Press-and-hold / зажатие ножки
+  - type: textarea
+    id: notes
+    attributes: {label: Notes / Заметки}
