@@ -34,6 +34,9 @@ Bluetooth adaptörünü birkaç saniye ödünç alıp komutu AirPods'a gönderiy
 - Köprü çalışırken WSL yaklaşık **900 MB RAM** kullanır. `wsl --shutdown` komutuyla bu bellek boşalır.
 - Aynı adaptöre bağlı Bluetooth fare veya klavye varsa uygulama her komuttan önce onay ister.
 
+## Fenn notch (isteğe bağlı)
+[Fenn](https://fenn.click/) kullanıyorsanız `fenn-plugin\airpods-control` klasörünü `%APPDATA%\Fenn\plugins\` içine kopyalayıp Fenn'i yeniden başlatın: notch'ta pil halkaları ve mod düğmeleri çıkar. Ayrıntılar: `fenn-plugin/README.md`.
+
 ## Kaldırma
 Uygulamada **Remove driverless mode**'a tıklayın. Linux dağıtımı ve anahtar silinir, adaptörün paylaşımı kaldırılır,
 `.wslconfig` eski hâline döner.

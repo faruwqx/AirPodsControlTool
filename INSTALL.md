@@ -34,6 +34,9 @@ Bluetooth adapter for a few seconds and sends the command to the AirPods.
 - While the bridge is active WSL uses about **900 MB of RAM**. `wsl --shutdown` frees it.
 - If a Bluetooth mouse or keyboard uses the same adapter, the app asks before every command.
 
+## Fenn notch (optional)
+If you use [Fenn](https://fenn.click/), copy `fenn-plugin\airpods-control` to `%APPDATA%\Fenn\plugins\` and restart Fenn: you get battery rings and mode buttons in the notch. See `fenn-plugin/README.md`.
+
 ## Uninstall
 Click **Remove driverless mode** in the app. It deletes the Linux distribution and the key, un-shares the adapter
 and restores `.wslconfig`.

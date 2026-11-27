@@ -1,0 +1,10 @@
+id = "airpods-control"
+name = "AirPods"
+icon = "headphones"
+size = "large"
+mode = "live"
+run = ["powershell.exe", "-NoProfile", "-NoLogo", "-ExecutionPolicy", "Bypass", "-File", "plugin.ps1"]
+hotkey = "ctrl+alt+KeyA"
+description = "AirPods battery and noise-control modes (ANC / Transparency / Adaptive / Off) via AirPods Control for Windows."
+author = "faruwqx"
+version = "0.1.0"

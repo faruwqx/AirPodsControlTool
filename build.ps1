@@ -44,6 +44,7 @@ if ($LASTEXITCODE -ne 0) { throw "Publishing the CLI failed" }
 
 Copy-Item README.md, INSTALL.md, KURULUM.md, LICENSE -Destination $out
 Copy-Item docs -Destination (Join-Path $out "docs") -Recurse
+Copy-Item fenn-plugin -Destination (Join-Path $out "fenn-plugin") -Recurse
 
 # MediaTek WSL kernel (built by kernel/build-kernel.sh into assets/wsl-kernel, git-ignored).
 # GPL-2.0: the exact source is named in BUILDINFO; build script, patches and config travel with the binary.
