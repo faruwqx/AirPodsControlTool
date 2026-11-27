@@ -7,8 +7,10 @@ Turkish labels are used automatically on Turkish Windows. Hotkey: `Ctrl+Alt+A` o
 
 ## Install
 1. Set up AirPods Control first (driverless mode must work in the app).
-2. Copy the `airpods-control` folder to `%APPDATA%\Fenn\plugins\`.
-3. Restart Fenn (or turn on *Plugin dev mode* in Fenn's settings), then add the **AirPods** tile in Fenn's tile editor.
+2. Start AirPods Control: when Fenn is installed, the app copies this folder to `%APPDATA%\Fenn\plugins\airpods-control`
+   by itself on every start and restarts Fenn once after an install or update.
+   (Manual install: copy the folder there and restart Fenn.)
+3. Add the **AirPods** tile in Fenn's tile editor.
 
 The plugin finds `airpodsctl.exe` in this order: `AIRPODSCTL` environment variable, an `airpodsctl.path` file next to
 `plugin.ps1` (first line = full path), the plugin folder, `%USERPROFILE%\AirPodsControl\`, then `PATH`.
