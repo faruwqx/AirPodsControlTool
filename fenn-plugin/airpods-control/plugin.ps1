@@ -98,9 +98,9 @@ function StatusText {
 #   %60      | %60       | %15       (battery)
 #   Canc     | Trans     | Adapt     (one mode button per column)
 $tileModes = @(
-    @{ id = 'anc'; label = 'Canc'; tip = 'Noise Cancellation' },
-    @{ id = 'transparency'; label = 'Trans'; tip = 'Transparency' },
-    @{ id = 'adaptive'; label = 'Adapt'; tip = 'Adaptive' }
+    @{ id = 'anc'; icon = 'ear-slash'; label = 'ANC'; tip = 'Noise Cancellation' },
+    @{ id = 'transparency'; icon = 'ear'; label = 'Trans'; tip = 'Transparency' },
+    @{ id = 'adaptive'; icon = 'sparkle'; label = 'Adapt'; tip = 'Adaptive' }
 )
 $img = Join-Path $PSScriptRoot 'img'
 
@@ -115,8 +115,8 @@ function Cell($children) { return @{ type = 'column'; gap = 2; align = 'center';
 
 function Render {
     $pics = @(
-        (Cell @(@{ type = 'image'; path = (Join-Path $img 'left.png'); height = 22; tooltip = (T 'Left' 'Sol') })),
-        (Cell @(@{ type = 'image'; path = (Join-Path $img 'right.png'); height = 22; tooltip = (T 'Right' 'Sağ') })),
+        (Cell @(@{ type = 'image'; path = (Join-Path $img 'left.png'); height = 24; tooltip = (T 'Left' 'Sol') })),
+        (Cell @(@{ type = 'image'; path = (Join-Path $img 'right.png'); height = 24; tooltip = (T 'Right' 'Sağ') })),
         (Cell @(@{ type = 'image'; path = (Join-Path $img 'case.png'); height = 18; tooltip = (T 'Case' 'Kutu') }))
     )
     $pcts = @(
@@ -125,13 +125,15 @@ function Render {
                       color = $(if ($null -eq $_[0]) { 'faint' } else { BatColor $_[0] }) })
         }
     )
+    # round icon buttons (no label) like Fenn's own tiles, with a small caption underneath
     $btns = @($tileModes | ForEach-Object {
-        $b = @{ type = 'button'; id = "mode:$($_.id)"; label = $_.label; width = 0; tooltip = $_.tip }
-        if ($state.Mode -eq $_.id -or $state.Busy -eq $_.id) { $b.primary = $true }
-        Cell @($b)
+        $on = ($state.Mode -eq $_.id -or $state.Busy -eq $_.id)
+        $b = @{ type = 'button'; id = "mode:$($_.id)"; icon = $_.icon; tooltip = $_.tip }
+        if ($on) { $b.primary = $true }
+        Cell @($b, @{ type = 'text'; text = $_.label; size = 'small'; color = $(if ($on) { 'accent' } else { 'dim' }) })
     })
     $tile = @{ type = 'column'; justify = 'center'; gap = 0; children = @(
-        @{ type = 'grid'; columns = 3; gap = 4; children = @($pics + $pcts + $btns) }
+        @{ type = 'grid'; columns = 3; gap = 3; children = @($pics + $pcts + $btns) }
     ) }
     Send @{ type = 'tile'; view = $tile }
 
