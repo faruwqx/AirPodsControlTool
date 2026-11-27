@@ -42,7 +42,7 @@ if ($LASTEXITCODE -ne 0) { throw "Publishing the app failed" }
 dotnet publish src\AirPodsControl.Cli @common
 if ($LASTEXITCODE -ne 0) { throw "Publishing the CLI failed" }
 
-Copy-Item README.md, KURULUM.md, LICENSE -Destination $out
+Copy-Item README.md, INSTALL.md, KURULUM.md, LICENSE -Destination $out
 Copy-Item docs -Destination (Join-Path $out "docs") -Recurse
 
 # MediaTek WSL kernel (built by kernel/build-kernel.sh into assets/wsl-kernel, git-ignored).

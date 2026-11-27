@@ -6,6 +6,7 @@
 > This fork adds **Intel Bluetooth** support (tested: **Intel AX211, 8087:0033**, ASUS ROG Strix G614JU, Windows 11 26200,
 > AirPods Pro 3 — ANC / Transparency switching confirmed by ear). The release zip **includes a ready WSL kernel**
 > (Microsoft WSL 6.18.58.1 + Intel `ibt-*` firmware, no MediaTek firmware), so Intel users do not have to build anything.
+> Install guide: [INSTALL.md](INSTALL.md) (English) · [KURULUM.md](KURULUM.md) (Türkçe).
 > Original project and all credit: [leosieltief-sudo/AirPodsControlTool](https://github.com/leosieltief-sudo/AirPodsControlTool) (MIT).
 >
 > **Türkçe:** Bu fork **Intel Bluetooth** desteği ekler (AX211'de test edildi). Secure Boot ve Test Mode'a dokunmadan
