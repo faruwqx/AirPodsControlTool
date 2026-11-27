@@ -120,3 +120,14 @@ public class IntelDetectionTests
     public void Detects_intel(string vidPid, string name, string? mfg, bool expected) =>
         Assert.Equal(expected, IntelUsbIds.IsIntel(vidPid, name, mfg));
 }
+
+public class RealtekDetectionTests
+{
+    [Theory]
+    [InlineData("13d3:3612", "Realtek Bluetooth Adapter", null, true)]   // RTL8852CE (IMC Networks module)
+    [InlineData("0bda:8771", "Bluetooth", null, true)]                   // Realtek own VID
+    [InlineData("13d3:3622", "Bluetooth adapter", null, false)]          // MediaTek MT7922
+    [InlineData("8087:0033", "Intel(R) Wireless Bluetooth(R)", null, false)]
+    public void Detects_realtek(string vidPid, string name, string? mfg, bool expected) =>
+        Assert.Equal(expected, RealtekUsbIds.IsRealtek(vidPid, name, mfg));
+}

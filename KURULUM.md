@@ -6,10 +6,14 @@ Bluetooth adaptörünü birkaç saniye ödünç alıp komutu AirPods'a gönderiy
 
 ## Gerekenler
 - Windows 10/11 64 bit, BIOS'ta sanallaştırma açık (çoğu bilgisayarda zaten açık).
-- **USB bağlı bir Intel Bluetooth adaptörü** (çoğu dizüstünde dahili Bluetooth budur).
-  Kontrol: Aygıt Yöneticisi → Bluetooth → "Intel(R) Wireless Bluetooth(R)".
-  AX211'de test edildi. AX200/AX201/AX210/9560 için firmware var ama denenmedi.
-  MediaTek adaptörler için çekirdeği kendiniz derlemeniz gerekiyor (README). Realtek ve Broadcom desteklenmiyor.
+- **USB bağlı bir Intel ya da Realtek Bluetooth adaptörü** (çoğu dizüstünde dahili Bluetooth budur).
+  Kontrol: Aygıt Yöneticisi → Bluetooth → "Intel(R) Wireless Bluetooth(R)" ya da "Realtek Bluetooth Adapter".
+  Intel AX211'de test edildi. Diğer Intel kartları (AX200/AX201/AX210/9560) ve Realtek çipleri (ör. RTL8852CE)
+  için firmware var ama denenmedi.
+  MediaTek adaptörler için çekirdeği kendiniz derlemeniz gerekiyor (README). Broadcom desteklenmiyor.
+- BIOS'ta sanallaştırma kapalıysa kurulum "İç içe sanallaştırma desteği algılanamadı / HCS_E_SERVICE_NOT_AVAILABLE"
+  hatası verir: Görev Yöneticisi → Performans → CPU'da "Sanallaştırma: Etkin" yazmalı. Yazmıyorsa BIOS'ta
+  Intel VT-x ya da AMD SVM'yi açın.
 - AirPods'un Windows'ta eşleşmiş olması (Ayarlar → Bluetooth ve cihazlar).
 - Kurulum sırasında internet bağlantısı.
 

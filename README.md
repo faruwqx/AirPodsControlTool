@@ -2,15 +2,16 @@
 
 **English** · [Русский](README.ru.md)
 
-> ### 🇹🇷 Intel Bluetooth fork
+> ### 🇹🇷 Intel / Realtek Bluetooth fork
 > This fork adds **Intel Bluetooth** support (tested: **Intel AX211, 8087:0033**, ASUS ROG Strix G614JU, Windows 11 26200,
-> AirPods Pro 3 — ANC / Transparency switching confirmed by ear). The release zip **includes a ready WSL kernel**
-> (Microsoft WSL 6.18.58.1 + Intel `ibt-*` firmware, no MediaTek firmware), so Intel users do not have to build anything.
+> AirPods Pro 3 — ANC / Transparency switching confirmed by ear) and **Realtek Bluetooth** support (untested). The release
+> zip **includes a ready WSL kernel** (Microsoft WSL 6.18.58.1 + Intel `ibt-*` and Realtek `rtl_bt` firmware, no MediaTek
+> firmware), so Intel and Realtek users do not have to build anything.
 > Install guide: [INSTALL.md](INSTALL.md) (English) · [KURULUM.md](KURULUM.md) (Türkçe).
 > Also includes a [Fenn](https://fenn.click/) notch plugin: [fenn-plugin/](fenn-plugin/).
 > Original project and all credit: [leosieltief-sudo/AirPodsControlTool](https://github.com/leosieltief-sudo/AirPodsControlTool) (MIT).
 >
-> **Türkçe:** Bu fork **Intel Bluetooth** desteği ekler (AX211'de test edildi). Secure Boot ve Test Mode'a dokunmadan
+> **Türkçe:** Bu fork **Intel** (AX211'de test edildi) ve **Realtek** (denenmedi) Bluetooth desteği ekler. Secure Boot ve Test Mode'a dokunmadan
 > AirPods'un ANC / Şeffaf / Uyarlanabilir modlarını Windows'tan değiştirir. Kurulum: [KURULUM.md](KURULUM.md).
 
 **Switch AirPods noise cancellation, Transparency, Adaptive and Off on Windows 10/11 — and set what the stems do when you
@@ -77,7 +78,7 @@ Known downsides of the current version, honestly:
   the public zip has no kernel. MediaTek owners build it once with `kernel/build-kernel.sh` (≈30 min, see
   [docs/RELEASING.md](docs/RELEASING.md)). That kernel then applies to **all** your WSL distributions.
 - **Adapters:** MediaTek MT7922 and (this fork) Intel AX211 tested. The bundled kernel also carries Intel AX200/AX201/AX210/9560
-  firmware (untested). Realtek and Broadcom: firmware is not provisioned
+  and Realtek rtl_bt firmware (untested). Broadcom: firmware is not provisioned
   yet — expect them not to work. Bluetooth must be on USB.
 - **Tested on one PC and one model (AirPods Pro 3).** Other models with noise control should work but are unverified.
 - **No confirmation from the AirPods:** results are "sent". Whether the press-and-hold set survives reconnecting and the case

@@ -44,7 +44,7 @@ public sealed class BridgeSetupService
             new("adapter", "USB Bluetooth adapter found"),
             new("distro", "Alpine Linux distribution 'airpods-bridge' (~4 MB download)"),
             new("packages", "BlueZ + Python installed in the distribution, bridge scripts copied"),
-            new("kernel", "WSL kernel with MediaTek/Intel Bluetooth support (MediaTek and Intel adapters)"),
+            new("kernel", "WSL kernel with MediaTek/Intel/Realtek Bluetooth support"),
             new("admin", "One administrator step: usbipd-win, share adapter, copy AirPods pairing key"),
             new("adapter-test", "Adapter starts inside WSL (Bluetooth audio pauses briefly)"),
             new("airpods-test", "AirPods answer over L2CAP 0x1001 (read-only, audio pauses briefly)"),
@@ -216,9 +216,9 @@ public sealed class BridgeSetupService
             Set("kernel", SetupStepState.Warning, "This build does not include the MediaTek WSL kernel. Build it with kernel/build-kernel.sh (docs/WSL-BRIDGE.md).");
             return false;
         }
-        var ok = await Confirm("Install WSL kernel with MediaTek/Intel support",
-            reason + " The stock WSL kernel has no MediaTek Bluetooth driver and cannot load MediaTek or Intel Bluetooth firmware.\n\n" +
-            "AirPods Control can switch WSL to its own kernel: Microsoft's WSL kernel (same version) with MediaTek Bluetooth enabled and the MT7921/MT7922/MT7925 and Intel ibt-0040/0041 (AX211 …) firmware built in.\n\n" +
+        var ok = await Confirm("Install WSL kernel with MediaTek/Intel/Realtek support",
+            reason + " The stock WSL kernel has no MediaTek Bluetooth driver and cannot load MediaTek, Intel or Realtek Bluetooth firmware.\n\n" +
+            "AirPods Control can switch WSL to its own kernel: Microsoft's WSL kernel (same version) with MediaTek Bluetooth enabled and the Bluetooth firmware of the bundled build (Intel ibt, Realtek rtl_bt, MediaTek when self-built) built in.\n\n" +
             "• This applies to ALL WSL distributions, including Docker Desktop.\n" +
             "• WSL will be restarted now (wsl --shutdown): running Linux programs and Docker containers stop.\n" +
             $"• Your .wslconfig is backed up; files go to {WslKernelManager.InstallDir}.\n" +

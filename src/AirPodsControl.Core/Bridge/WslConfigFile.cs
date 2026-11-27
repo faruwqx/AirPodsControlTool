@@ -132,6 +132,15 @@ public static class IntelUsbIds
         ($"{name} {manufacturer}").Contains("Intel(R) Wireless Bluetooth", StringComparison.OrdinalIgnoreCase);
 }
 
+/// <summary>Realtek USB Bluetooth radios (VID 0bda, or module makers such as IMC Networks 13d3 / Foxconn 0489 whose
+/// driver names the chip "Realtek"). Like Intel they need the AirPods Control kernel with the rtl_bt firmware built in.</summary>
+public static class RealtekUsbIds
+{
+    public static bool IsRealtek(string vidPid, string? name, string? manufacturer) =>
+        vidPid.StartsWith("0bda:", StringComparison.OrdinalIgnoreCase) ||
+        ($"{name} {manufacturer}").Contains("Realtek", StringComparison.OrdinalIgnoreCase);
+}
+
 public static partial class MediaTekUsbIds
 {
     /// <summary>MediaTek adapter? Exact btusb ID list first (IMC Networks 13d3, Foxconn 0489 … also sell Realtek/Intel

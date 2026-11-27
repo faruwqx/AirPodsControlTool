@@ -39,13 +39,16 @@ done
 
 log "firmware"
 FW=/build/firmware
-# APC_FIRMWARE=all (default) | intel | mediatek. Use "intel" for a kernel you share: MediaTek's licence forbids
-# shipping its firmware as part of the Linux kernel, Intel's allows unmodified binary redistribution
-# (kernel/LICENCE.ibt_firmware is copied next to the kernel).
+# APC_FIRMWARE: space-separated vendors to embed, or "all" (default) / "share" (= intel realtek).
+# Use "share" for a kernel you give to others: MediaTek's licence forbids shipping its firmware as part of the
+# Linux kernel; Intel's and Realtek's allow unmodified binary redistribution (their licence files are copied
+# next to the kernel).
 APC_FIRMWARE=${APC_FIRMWARE:-all}
+[ "$APC_FIRMWARE" = share ] && APC_FIRMWARE="intel realtek"
+want() { case " $APC_FIRMWARE " in *" all "*|*" $1 "*) return 0 ;; esac; return 1; }
 rm -rf "$FW" && mkdir -p "$FW"
 EXTRA=""; FWPKG=""
-if [ "$APC_FIRMWARE" != intel ]; then
+if want mediatek; then
 mkdir -p "$FW/mediatek/mt7925"
 # Alpine's linux-firmware-mediatek (files from linux-firmware.git, zstd-compressed). Only used as a build input here.
 apk add --no-cache linux-firmware-mediatek >/dev/null
@@ -59,7 +62,7 @@ for f in mediatek/BT_RAM_CODE_MT7922_1_1_hdr.bin mediatek/BT_RAM_CODE_MT7961_1_2
     EXTRA="$EXTRA $f"
 done
 fi
-if [ "$APC_FIRMWARE" != mediatek ]; then
+if want intel; then
 # Intel: btintel requests intel/ibt-<cnvi>-<cnvr>.sfi + .ddc. The exact pair depends on the CPU platform
 # (AX211 on Alder/Raptor Lake is ibt-0040-0041), so the whole 0040/0041 family is embedded (~10 MB).
 apk add --no-cache linux-firmware-intel >/dev/null
@@ -76,6 +79,22 @@ done
 [ "$n" -gt 0 ] || { echo "no Intel ibt-0040/0041 firmware found in linux-firmware-intel" >&2; exit 1; }
 FWPKG="$FWPKG $(apk info -v 2>/dev/null | grep '^linux-firmware-intel-' | head -1)"
 fi
+if want realtek; then
+# Realtek: btrtl requests rtl_bt/<chip>_fw.bin + <chip>_config.bin (e.g. rtl8852cu for 13d3:3612 / RTL8852CE).
+# The whole rtl_bt family is small (a few MB), so all of it is embedded.
+apk add --no-cache linux-firmware-rtl_bt >/dev/null 2>&1 || apk add --no-cache linux-firmware-realtek >/dev/null
+mkdir -p "$FW/rtl_bt"
+n=0
+for src in /lib/firmware/rtl_bt/*; do
+    [ -f "$src" ] || continue
+    base=$(basename "$src" .zst)
+    case "$base" in *.bin) ;; *) continue ;; esac
+    case "$src" in *.zst) zstd -q -d -f "$src" -o "$FW/rtl_bt/$base" ;; *) cp "$src" "$FW/rtl_bt/$base" ;; esac
+    EXTRA="$EXTRA rtl_bt/$base"; n=$((n+1))
+done
+[ "$n" -gt 0 ] || { echo "no Realtek rtl_bt firmware found" >&2; exit 1; }
+FWPKG="$FWPKG $(apk info -v 2>/dev/null | grep -E '^linux-firmware-(rtl_bt|realtek)-' | head -1)"
+fi
 EXTRA=${EXTRA# }
 
 log "config"
@@ -86,10 +105,11 @@ cp Microsoft/config-wsl .config
     --set-str LOCALVERSION "-microsoft-standard-WSL2-btmtk-intel" \
     --module BT --enable BT_BREDR --enable BT_LE --module BT_RFCOMM \
     --module BT_HCIBTUSB --enable BT_HCIBTUSB_MTK --module BT_MTK --module BT_INTEL \
+    --enable BT_HCIBTUSB_RTL --module BT_RTL \
     --enable FW_LOADER_COMPRESS_ZSTD \
     --set-str EXTRA_FIRMWARE "$EXTRA" --set-str EXTRA_FIRMWARE_DIR "$FW"
 make olddefconfig >/dev/null
-for s in BT BT_BREDR BT_LE BT_RFCOMM BT_HCIBTUSB BT_HCIBTUSB_MTK BT_MTK BT_INTEL; do
+for s in BT BT_BREDR BT_LE BT_RFCOMM BT_HCIBTUSB BT_HCIBTUSB_MTK BT_MTK BT_INTEL BT_HCIBTUSB_RTL BT_RTL; do
     v=$(grep -E "^CONFIG_$s=[ym]" .config || true)
     [ -n "$v" ] || { echo "config check failed for $s" >&2; exit 1; }
 done
@@ -123,6 +143,7 @@ cp arch/x86/boot/bzImage "$OUT/bzImage"
 cp /build/modules.vhdx "$OUT/modules.vhdx"
 cp .config "$OUT/config"
 case "$EXTRA" in *intel/*) cp "$HERE/LICENCE.ibt_firmware" "$OUT/LICENCE.ibt_firmware" ;; esac
+case "$EXTRA" in *rtl_bt/*) cp "$HERE/LICENCE.rtlwifi_firmware.txt" "$OUT/LICENCE.rtlwifi_firmware.txt" ;; esac
 cat > "$OUT/BUILDINFO" <<EOF
 release=$RELEASE
 source=https://github.com/microsoft/WSL2-Linux-Kernel

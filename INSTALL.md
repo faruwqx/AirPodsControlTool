@@ -6,10 +6,11 @@ Bluetooth adapter for a few seconds and sends the command to the AirPods.
 
 ## Requirements
 - Windows 10/11 x64 with virtualization enabled in the BIOS (on by default on most PCs).
-- **An Intel Bluetooth adapter connected over USB** (most laptops' built-in Bluetooth is one).
-  Check: Device Manager → Bluetooth → "Intel(R) Wireless Bluetooth(R)".
-  Tested on AX211. Firmware for AX200/AX201/AX210/9560 is included but untested.
-  MediaTek adapters need a self-built kernel (see README). Realtek and Broadcom are not supported.
+- **An Intel or Realtek Bluetooth adapter connected over USB** (most laptops' built-in Bluetooth is one).
+  Check: Device Manager → Bluetooth → "Intel(R) Wireless Bluetooth(R)" or "Realtek Bluetooth Adapter".
+  Tested on Intel AX211. Firmware for other Intel cards (AX200/AX201/AX210/9560) and for Realtek chips
+  (e.g. RTL8852CE) is included but untested.
+  MediaTek adapters need a self-built kernel (see README). Broadcom is not supported.
 - AirPods paired with Windows (Settings → Bluetooth & devices).
 - Internet access during setup.
 

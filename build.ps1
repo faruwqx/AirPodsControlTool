@@ -61,6 +61,7 @@ if ($NoKernel) {
     $fwLine = (Get-Content (Join-Path $kernelDir 'BUILDINFO') | Where-Object { $_ -like 'firmware=*' }) -join ' '
     if ($fwLine -match 'mediatek/') { Copy-Item kernel\LICENCE.mediatek -Destination $kOut }
     if ($fwLine -match 'intel/') { Copy-Item kernel\LICENCE.ibt_firmware -Destination $kOut }
+    if ($fwLine -match 'rtl_bt/') { Copy-Item kernel\LICENCE.rtlwifi_firmware.txt -Destination $kOut }
     Write-Host "Bundled MediaTek WSL kernel: $(Get-Content (Join-Path $kernelDir 'BUILDINFO') -TotalCount 1)"
 } else {
     Write-Host "assets\wsl-kernel\bzImage not found - release built WITHOUT the MediaTek WSL kernel (see kernel/build-kernel.sh)."
