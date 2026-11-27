@@ -93,18 +93,39 @@ function StatusText {
     return (T 'Open the case near the PC' 'Kutuyu bilgisayarın yanında açın')
 }
 
+# Tile = Fenn "large" (2x2, same size as the Timer tile): battery for L / R / Case on top,
+# then one full-width button per listening mode: Cancellation, Transparency, Adaptive.
+$tileModes = @(
+    @{ id = 'anc'; label = 'Cancellation' },
+    @{ id = 'transparency'; label = 'Transparency' },
+    @{ id = 'adaptive'; label = 'Adaptive' }
+)
+
+function BatteryCell([string]$name, $v, $c) {
+    # name on top, percentage below (a 2x2 tile is ~104 pt wide, so each cell gets about a third of it)
+    return @{ type = 'column'; gap = 0; align = 'center'; tooltip = $name; children = @(
+        @{ type = 'text'; text = $name; size = 'small'; color = 'dim' },
+        @{ type = 'text'; text = (PctLabel $v $c); size = 'small'; bold = $true; color = $(if ($null -eq $v) { 'faint' } else { BatColor $v }) }
+    ) }
+}
+
 function Render {
-    $buttons = @($modes | ForEach-Object { ModeButton $_ $false })
+    $tileButtons = @($tileModes | ForEach-Object {
+        $b = @{ type = 'button'; id = "mode:$($_.id)"; label = $_.label; width = 0 }
+        if ($state.Mode -eq $_.id -or $state.Busy -eq $_.id) { $b.primary = $true }
+        $b
+    })
     $tile = @{
-        type = 'column'; gap = 4; align = 'center'
+        type = 'column'; gap = 4
         children = @(
             @{ type = 'row'; gap = 4; align = 'center'; children = @(
-                (Ring (T 'Left' 'Sol') $state.L $state.LC 28),
-                (Ring (T 'Right' 'Sağ') $state.R $state.RC 28),
-                (Ring (T 'Case' 'Kutu') $state.C $state.CC 28)
-            ) },
-            @{ type = 'grid'; columns = 2; gap = 4; children = $buttons }
-        )
+                (BatteryCell (T 'Left' 'Sol') $state.L $state.LC),
+                @{ type = 'spacer' },
+                (BatteryCell (T 'Right' 'Sağ') $state.R $state.RC),
+                @{ type = 'spacer' },
+                (BatteryCell (T 'Case' 'Kutu') $state.C $state.CC)
+            ) }
+        ) + $tileButtons
     }
     Send @{ type = 'tile'; view = $tile }
 
