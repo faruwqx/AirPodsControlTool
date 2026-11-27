@@ -15,7 +15,9 @@ The plugin finds `airpodsctl.exe` in this order: `AIRPODSCTL` environment variab
 
 ## Kurulum (Türkçe)
 1. Önce AirPods Control'ü kurun (uygulamada mod değiştirme çalışıyor olmalı).
-2. `airpods-control` klasörünü `%APPDATA%\Fenn\plugins\` içine kopyalayın.
-3. Fenn'i yeniden başlatın (ya da Fenn ayarlarında *Plugin dev mode*'u açın), sonra Fenn'in kutucuk düzenleyicisinden **AirPods** kutucuğunu ekleyin.
+2. AirPods Control'ü açın: Fenn yüklüyse uygulama bu klasörü her açılışta `%APPDATA%\Fenn\plugins\airpods-control` içine
+   kendisi kopyalar ve kurulum ya da güncellemeden sonra Fenn'i bir kez yeniden başlatır.
+   (Elle kurmak için klasörü oraya kopyalayıp Fenn'i yeniden başlatın.)
+3. Fenn'in kutucuk düzenleyicisinden **AirPods** kutucuğunu ekleyin.
 
 `airpodsctl.exe` başka bir klasördeyse, `plugin.ps1`'in yanına tek satırında tam yolu yazan bir `airpodsctl.path` dosyası koyun.
