@@ -123,6 +123,15 @@ public static partial class WslConfigFile
     }
 }
 
+/// <summary>Intel USB Bluetooth radios (VID 8087). The stock WSL kernel has btintel, but cannot read their firmware
+/// from a distribution's /lib/firmware, so they need the AirPods Control kernel with the ibt-* firmware built in.</summary>
+public static class IntelUsbIds
+{
+    public static bool IsIntel(string vidPid, string? name, string? manufacturer) =>
+        vidPid.StartsWith("8087:", StringComparison.OrdinalIgnoreCase) ||
+        ($"{name} {manufacturer}").Contains("Intel(R) Wireless Bluetooth", StringComparison.OrdinalIgnoreCase);
+}
+
 public static partial class MediaTekUsbIds
 {
     /// <summary>MediaTek adapter? Exact btusb ID list first (IMC Networks 13d3, Foxconn 0489 … also sell Realtek/Intel

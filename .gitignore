@@ -16,3 +16,6 @@ assets/wsl-kernel/
 *.bzImage
 bzImage
 *.vhdx
+
+# built WSL kernels (kernel/build-kernel.sh output; shipped in release zips, not in git)
+assets/

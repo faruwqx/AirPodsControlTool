@@ -44,7 +44,7 @@ public sealed class BridgeSetupService
             new("adapter", "USB Bluetooth adapter found"),
             new("distro", "Alpine Linux distribution 'airpods-bridge' (~4 MB download)"),
             new("packages", "BlueZ + Python installed in the distribution, bridge scripts copied"),
-            new("kernel", "WSL kernel with MediaTek Bluetooth support (MediaTek adapters only)"),
+            new("kernel", "WSL kernel with MediaTek/Intel Bluetooth support (MediaTek and Intel adapters)"),
             new("admin", "One administrator step: usbipd-win, share adapter, copy AirPods pairing key"),
             new("adapter-test", "Adapter starts inside WSL (Bluetooth audio pauses briefly)"),
             new("airpods-test", "AirPods answer over L2CAP 0x1001 (read-only, audio pauses briefly)"),
@@ -88,7 +88,7 @@ public sealed class BridgeSetupService
         Adapter = adapters.FirstOrDefault();
         if (Adapter is null) { Set("adapter", SetupStepState.Failed, "No USB Bluetooth adapter found. usbipd can only hand over USB devices."); return false; }
         cfg.AdapterVidPid = Adapter.VidPid;
-        Set("adapter", SetupStepState.Done, $"{Adapter.Name} ({Adapter.VidPid})" + (Adapter.IsMediaTek ? " · MediaTek" : ""));
+        Set("adapter", SetupStepState.Done, $"{Adapter.Name} ({Adapter.VidPid})" + (Adapter.NeedsKernel ? " · " + Adapter.ChipLabel : ""));
 
         // 3. distro
         Set("distro", SetupStepState.Running);
@@ -109,11 +109,11 @@ public sealed class BridgeSetupService
         Set("packages", SetupStepState.Done, "ready");
 
         // 5. kernel (MediaTek only; otherwise the stock kernel already has the driver)
-        if (Adapter.IsMediaTek)
+        if (Adapter.NeedsKernel)
         {
-            // MediaTek firmware download takes a few seconds before hci0 appears
+            // MediaTek / Intel firmware download takes a few seconds before hci0 appears
             if (cfg.HciTimeoutSeconds < 10) { cfg.HciTimeoutSeconds = 10; cfg.Save(); }
-            await EnsureKernelAsync("This adapter is a MediaTek chip.", ct);
+            await EnsureKernelAsync($"This adapter is a {Adapter.ChipLabel} chip.", ct);
         }
         else Set("kernel", SetupStepState.Skipped, "not needed: the stock WSL kernel includes the driver for this adapter");
 
@@ -216,9 +216,9 @@ public sealed class BridgeSetupService
             Set("kernel", SetupStepState.Warning, "This build does not include the MediaTek WSL kernel. Build it with kernel/build-kernel.sh (docs/WSL-BRIDGE.md).");
             return false;
         }
-        var ok = await Confirm("Install WSL kernel with MediaTek support",
-            reason + " The stock WSL kernel has no MediaTek Bluetooth driver.\n\n" +
-            "AirPods Control can switch WSL to its own kernel: Microsoft's WSL kernel (same version) with MediaTek Bluetooth enabled and the MT7921/MT7922/MT7925 firmware built in.\n\n" +
+        var ok = await Confirm("Install WSL kernel with MediaTek/Intel support",
+            reason + " The stock WSL kernel has no MediaTek Bluetooth driver and cannot load MediaTek or Intel Bluetooth firmware.\n\n" +
+            "AirPods Control can switch WSL to its own kernel: Microsoft's WSL kernel (same version) with MediaTek Bluetooth enabled and the MT7921/MT7922/MT7925 and Intel ibt-0040/0041 (AX211 …) firmware built in.\n\n" +
             "• This applies to ALL WSL distributions, including Docker Desktop.\n" +
             "• WSL will be restarted now (wsl --shutdown): running Linux programs and Docker containers stop.\n" +
             $"• Your .wslconfig is backed up; files go to {WslKernelManager.InstallDir}.\n" +

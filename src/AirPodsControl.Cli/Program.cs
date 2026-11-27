@@ -186,7 +186,7 @@ async Task<int> BridgeStatus()
     Console.WriteLine($"WSL               : {(ok ? "yes" : "no")} — {msg}");
     Console.WriteLine($"usbipd-win        : {AirPodsControl.Windows.Bridge.UsbipdClient.FindExe() ?? "not installed"}");
     foreach (var a in AirPodsControl.Windows.Bridge.BluetoothUsbAdapter.FindAll())
-        Console.WriteLine($"USB BT adapter    : {a.Name} ({a.VidPid}){(a.IsMediaTek ? "  [MediaTek: needs the AirPods Control WSL kernel — see kernel-status]" : "")}");
+        Console.WriteLine($"USB BT adapter    : {a.Name} ({a.VidPid}){(a.NeedsKernel ? $"  [{a.ChipLabel}: needs the AirPods Control WSL kernel — see kernel-status]" : "")}");
     Console.WriteLine($"Distribution      : {cfg.Distro} {(ok && await wsl.DistroExistsAsync(cfg.Distro, CancellationToken.None) ? "(present)" : "(absent)")}");
     Console.WriteLine($"Provisioned       : {cfg.Provisioned} (scripts v{cfg.ScriptVersion})");
     Console.WriteLine($"Keys copied for   : {(cfg.KeysInstalledFor.Count == 0 ? "-" : string.Join(", ", cfg.KeysInstalledFor))}");
@@ -427,7 +427,7 @@ async Task<int> BridgeProvision()
     if (adapter is not null)
     {
         cfg.AdapterVidPid = adapter.VidPid;
-        if (adapter.IsMediaTek && cfg.HciTimeoutSeconds < 10) cfg.HciTimeoutSeconds = 10;
+        if (adapter.NeedsKernel && cfg.HciTimeoutSeconds < 10) cfg.HciTimeoutSeconds = 10;
     }
     cfg.Save();
     Console.WriteLine($"ok (adapter {adapter?.VidPid ?? "none"}, hci timeout {cfg.HciTimeoutSeconds}s)");

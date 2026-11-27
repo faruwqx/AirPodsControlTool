@@ -35,7 +35,7 @@ hci_diag() {
     usb="$(ls /sys/bus/usb/devices 2>/dev/null | tr '\n' ' ')"
     bound="$(ls /sys/bus/usb/drivers/btusb 2>/dev/null | grep -c ':' || true)"
     mod="$(grep -c '^btusb ' /proc/modules 2>/dev/null || true)"
-    dm="$(dmesg 2>/dev/null | grep -iE 'bluetooth|btusb|hci0|btmtk|usb [0-9]' | tail -n 6 | tr '"\\' "''" | tr '\n' '|')"
+    dm="$(dmesg 2>/dev/null | grep -iE 'bluetooth|btusb|hci0|btmtk|btintel|usb [0-9]' | tail -n 6 | tr '"\\' "''" | tr '\n' '|')"
     echo "{\"ok\": false, \"outcome\": \"adapter_not_ready\", \"error\": \"hci0 did not appear within ${HCI_TIMEOUT}s\", \"kernel\": \"$(uname -r)\", \"usb_devices\": \"$usb\", \"btusb_loaded\": \"$mod\", \"btusb_bound_interfaces\": \"$bound\", \"dmesg\": \"$dm\"}"
 }
 

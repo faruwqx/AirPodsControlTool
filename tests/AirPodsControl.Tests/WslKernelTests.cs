@@ -108,3 +108,15 @@ public class MediaTekDetectionTests
         Assert.All(MediaTekUsbIds.Known, id => Assert.Matches("^[0-9a-f]{4}:[0-9a-f]{4}$", id));
     }
 }
+
+public class IntelDetectionTests
+{
+    [Theory]
+    [InlineData("8087:0033", "Intel(R) Wireless Bluetooth(R)", null, true)]  // AX211
+    [InlineData("8087:0026", "Bluetooth", null, true)]                      // AX201
+    [InlineData("0bda:8771", "Intel(R) Wireless Bluetooth(R)", null, true)] // name tells
+    [InlineData("13d3:3622", "Bluetooth adapter", null, false)]             // MediaTek
+    [InlineData("0bda:8771", "Realtek Bluetooth", "Realtek", false)]
+    public void Detects_intel(string vidPid, string name, string? mfg, bool expected) =>
+        Assert.Equal(expected, IntelUsbIds.IsIntel(vidPid, name, mfg));
+}

@@ -42,7 +42,7 @@ if ($LASTEXITCODE -ne 0) { throw "Publishing the app failed" }
 dotnet publish src\AirPodsControl.Cli @common
 if ($LASTEXITCODE -ne 0) { throw "Publishing the CLI failed" }
 
-Copy-Item README.md, LICENSE -Destination $out
+Copy-Item README.md, KURULUM.md, LICENSE -Destination $out
 Copy-Item docs -Destination (Join-Path $out "docs") -Recurse
 
 # MediaTek WSL kernel (built by kernel/build-kernel.sh into assets/wsl-kernel, git-ignored).
@@ -56,7 +56,10 @@ if ($NoKernel) {
     Copy-Item (Join-Path $kernelDir "*") -Destination $kOut
     Copy-Item kernel\build-kernel.sh, kernel\gen-mediatek-ids.py -Destination $kOut
     Copy-Item kernel\patches -Destination (Join-Path $kOut "patches") -Recurse
-    Copy-Item kernel\LICENCE.mediatek -Destination $kOut   # terms of the firmware embedded in bzImage (see docs/RELEASING.md)
+    # terms of the firmware embedded in bzImage (see docs/RELEASING.md); only for the vendors actually embedded
+    $fwLine = (Get-Content (Join-Path $kernelDir 'BUILDINFO') | Where-Object { $_ -like 'firmware=*' }) -join ' '
+    if ($fwLine -match 'mediatek/') { Copy-Item kernel\LICENCE.mediatek -Destination $kOut }
+    if ($fwLine -match 'intel/') { Copy-Item kernel\LICENCE.ibt_firmware -Destination $kOut }
     Write-Host "Bundled MediaTek WSL kernel: $(Get-Content (Join-Path $kernelDir 'BUILDINFO') -TotalCount 1)"
 } else {
     Write-Host "assets\wsl-kernel\bzImage not found - release built WITHOUT the MediaTek WSL kernel (see kernel/build-kernel.sh)."

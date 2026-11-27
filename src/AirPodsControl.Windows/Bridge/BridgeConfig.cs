@@ -81,6 +81,10 @@ public sealed class OffCycleRecord
 public sealed record BluetoothUsbAdapter(string InstanceId, string VidPid, string Name, string? Manufacturer)
 {
     public bool IsMediaTek => Core.Bridge.MediaTekUsbIds.IsMediaTek(VidPid, Name, Manufacturer);
+    public bool IsIntel => !IsMediaTek && Core.Bridge.IntelUsbIds.IsIntel(VidPid, Name, Manufacturer);
+    /// <summary>Needs the AirPods Control WSL kernel (MediaTek driver / built-in firmware).</summary>
+    public bool NeedsKernel => IsMediaTek || IsIntel;
+    public string ChipLabel => IsMediaTek ? "MediaTek" : IsIntel ? "Intel" : "";
 
     private const string BluetoothClassGuid = "{e0cbf06c-cd8b-4647-bb8a-263b43f0f974}";
 
