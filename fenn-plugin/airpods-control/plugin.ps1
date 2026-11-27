@@ -93,40 +93,46 @@ function StatusText {
     return (T 'Open the case near the PC' 'Kutuyu bilgisayarın yanında açın')
 }
 
-# Tile = Fenn "large" (2x2, same size as the Timer tile): battery for L / R / Case on top,
-# then one full-width button per listening mode: Cancellation, Transparency, Adaptive.
+# Tile = Fenn "large" (2x2, same size as the Timer tile), three columns:
+#   left bud | right bud | case      (pictures)
+#   %60      | %60       | %15       (battery)
+#   Canc     | Trans     | Adapt     (one mode button per column)
 $tileModes = @(
-    @{ id = 'anc'; label = 'Cancellation' },
-    @{ id = 'transparency'; label = 'Transparency' },
-    @{ id = 'adaptive'; label = 'Adaptive' }
+    @{ id = 'anc'; label = 'Canc'; tip = 'Noise Cancellation' },
+    @{ id = 'transparency'; label = 'Trans'; tip = 'Transparency' },
+    @{ id = 'adaptive'; label = 'Adapt'; tip = 'Adaptive' }
 )
+$img = Join-Path $PSScriptRoot 'img'
 
-function BatteryCell([string]$name, $v, $c) {
-    # name on top, percentage below (a 2x2 tile is ~104 pt wide, so each cell gets about a third of it)
-    return @{ type = 'column'; gap = 0; align = 'center'; tooltip = $name; children = @(
-        @{ type = 'text'; text = $name; size = 'small'; color = 'dim' },
-        @{ type = 'text'; text = (PctLabel $v $c); size = 'small'; bold = $true; color = $(if ($null -eq $v) { 'faint' } else { BatColor $v }) }
-    ) }
+function PctShort($v, $c) {
+    if ($null -eq $v) { return '—' }
+    $t = if ($tr) { "%$v" } else { "$v%" }       # Turkish writes the percent sign first
+    if ($c) { $t += '⚡' }
+    return $t
 }
 
+function Cell($children) { return @{ type = 'column'; gap = 2; align = 'center'; children = $children } }
+
 function Render {
-    $tileButtons = @($tileModes | ForEach-Object {
-        $b = @{ type = 'button'; id = "mode:$($_.id)"; label = $_.label; width = 0 }
+    $pics = @(
+        (Cell @(@{ type = 'image'; path = (Join-Path $img 'left.png'); height = 22; tooltip = (T 'Left' 'Sol') })),
+        (Cell @(@{ type = 'image'; path = (Join-Path $img 'right.png'); height = 22; tooltip = (T 'Right' 'Sağ') })),
+        (Cell @(@{ type = 'image'; path = (Join-Path $img 'case.png'); height = 18; tooltip = (T 'Case' 'Kutu') }))
+    )
+    $pcts = @(
+        @(@($state.L, $state.LC), @($state.R, $state.RC), @($state.C, $state.CC)) | ForEach-Object {
+            Cell @(@{ type = 'text'; text = (PctShort $_[0] $_[1]); size = 'small'; bold = $true
+                      color = $(if ($null -eq $_[0]) { 'faint' } else { BatColor $_[0] }) })
+        }
+    )
+    $btns = @($tileModes | ForEach-Object {
+        $b = @{ type = 'button'; id = "mode:$($_.id)"; label = $_.label; width = 0; tooltip = $_.tip }
         if ($state.Mode -eq $_.id -or $state.Busy -eq $_.id) { $b.primary = $true }
-        $b
+        Cell @($b)
     })
-    $tile = @{
-        type = 'column'; gap = 4
-        children = @(
-            @{ type = 'row'; gap = 4; align = 'center'; children = @(
-                (BatteryCell (T 'Left' 'Sol') $state.L $state.LC),
-                @{ type = 'spacer' },
-                (BatteryCell (T 'Right' 'Sağ') $state.R $state.RC),
-                @{ type = 'spacer' },
-                (BatteryCell (T 'Case' 'Kutu') $state.C $state.CC)
-            ) }
-        ) + $tileButtons
-    }
+    $tile = @{ type = 'column'; justify = 'center'; gap = 0; children = @(
+        @{ type = 'grid'; columns = 3; gap = 4; children = @($pics + $pcts + $btns) }
+    ) }
     Send @{ type = 'tile'; view = $tile }
 
     $page = @{
