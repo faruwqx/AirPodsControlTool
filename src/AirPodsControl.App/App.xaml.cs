@@ -61,6 +61,14 @@ public partial class App : Application
         _settings.Load();
         var s = _settings.Current;
 
+        // Fenn notch app installed? Keep our plugin in %APPDATA%\Fenn\plugins up to date (restarts Fenn once after a change).
+        _ = Task.Run(() =>
+        {
+            var fenn = new FennPluginInstaller(_log);
+            var r = fenn.Sync(System.IO.Path.Combine(AppContext.BaseDirectory, "airpodsctl.exe"));
+            if (r is FennPluginSyncResult.Installed or FennPluginSyncResult.Updated) fenn.RestartFennIfRunning();
+        });
+
         _controller = new AirPodsController(_log) { PreferredAddress = s.PreferredDevice };
         _controller.NoiseControl.AutoEnableOffOption = s.AutoEnableOffOption;
         _controller.BackendPreference = s.ControlBackend;
