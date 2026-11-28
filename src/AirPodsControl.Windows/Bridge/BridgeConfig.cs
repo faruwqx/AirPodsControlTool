@@ -9,7 +9,7 @@ public sealed class BridgeConfig
 {
     /// <summary>2: A2DP (bluez-alsa) before AAP, ordered handshake. 3: persistent daemon aapd.py (management socket, 4: kernel event trace + read op; 5: configure op (Enable Off: 0x34 + 0x1A), control capture;
     /// no bluetoothd). Scripts newer than <see cref="MinReadyScriptVersion"/> are pushed automatically (no admin needed).</summary>
-    public const int CurrentScriptVersion = 5;
+    public const int CurrentScriptVersion = 6;
     /// <summary>Oldest provisioned script set that can be upgraded in place (same packages, only the scripts changed).</summary>
     public const int MinReadyScriptVersion = 2;
 

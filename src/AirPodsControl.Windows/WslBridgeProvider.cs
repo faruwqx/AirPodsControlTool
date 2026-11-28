@@ -177,7 +177,7 @@ public sealed class WslBridgeProvider : IModeSwitchProvider, IHandoverHost
                 ["allow_off"] = current.Mode == ListeningMode.Off && current.AutoEnableOffOption,
                 ["hci_timeout"] = Config.HciTimeoutSeconds,
                 ["connect_timeout"] = 12,
-                ["settle"] = 0.5,          // battery/ear arrive right after 0x0F; no 0x09 state comes without A2DP
+                ["settle"] = 0.15,         // send the mode right after the handshake; battery/ear still arrive while the channel is open
                 ["confirm_timeout"] = 0.2, // no echo comes without A2DP either (outcome "sent")
                 ["trace"] = Trace,
             }, TimeSpan.FromSeconds(Config.HciTimeoutSeconds + 40), ct, progress, output).ConfigureAwait(false);

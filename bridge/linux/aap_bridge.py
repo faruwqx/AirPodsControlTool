@@ -384,7 +384,7 @@ def connect_with_retry(mac, deadline, clock=time.monotonic, connect=L2capChannel
             log("STAGE connect_failed attempt=%d errno=%s" % (attempt, e.errno))
             if not retriable:
                 raise
-            time.sleep(min(1.0, max(0.0, deadline - clock())))
+            time.sleep(min(0.3, max(0.0, deadline - clock())))   # short: every extra pause is silence on the AirPods
 
 
 def run(args, connect=L2capChannel.connect):
