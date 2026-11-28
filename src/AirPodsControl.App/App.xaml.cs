@@ -92,6 +92,20 @@ public partial class App : Application
 
         await _controller.StartAsync();
 
+        // Diagnostic: --snapshot-card <file.png> renders the connection card (after its animations), then exits.
+        int ci = Array.IndexOf(e.Args, "--snapshot-card");
+        if (ci >= 0 && ci + 1 < e.Args.Length)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(4));
+            var card = new ConnectCardWindow(_vm);
+            card.Show();
+            await Task.Delay(TimeSpan.FromSeconds(2.5));
+            SnapshotWriter.Save(card, e.Args[ci + 1]);
+            ExitApp();
+            return;
+        }
+        _ = ShowConnectCardOnceAsync();
+
         // Diagnostic: --snapshot <file.png> renders the panel to an image after the first data arrived, then exits.
         int si = Array.IndexOf(e.Args, "--snapshot");
         if (si >= 0 && si + 1 < e.Args.Length)
@@ -123,6 +137,17 @@ public partial class App : Application
             sw.Close();
             ExitApp();
         }
+    }
+
+    /// <summary>The Apple-style "connected" card, once per app start: as soon as the AirPods are connected (they may
+    /// still be connecting while the app starts), at most 30 s after start-up; never when no AirPods show up.</summary>
+    private async Task ShowConnectCardOnceAsync()
+    {
+        for (int i = 0; i < 60 && !_vm.IsConnected; i++) await Task.Delay(500);
+        if (!_vm.IsConnected) return;
+        await Task.Delay(TimeSpan.FromSeconds(1.5));   // let the first battery advertisement arrive
+        try { new ConnectCardWindow(_vm).Show(); }
+        catch (Exception ex) { _log.Warn("connection card failed: " + ex.Message); }
     }
 
     private void ApplyMotion(bool reduce)
