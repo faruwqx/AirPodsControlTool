@@ -25,6 +25,16 @@ public partial class MainWindow : Window
         Deactivated += (_, _) => { if (_docked && IsVisible) AnimatedHide(); };
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) AnimatedHide(); };
         ApplyStatusColors(animate: false);
+        // Windows 11 acrylic behind the panel (needs the HWND); follows the light/dark switch
+        SourceInitialized += (_, _) => ApplyBackdrop();
+        ThemeService.ThemeChanged += () => Dispatcher.BeginInvoke(() => { ApplyBackdrop(); ApplyStatusColors(animate: false); });
+    }
+
+    private void ApplyBackdrop()
+    {
+        Backdrop.Apply(this, dark: !ThemeService.IsLight);
+        if (Backdrop.Supported) glass.SetResourceReference(System.Windows.Controls.Border.BackgroundProperty, "GlassBrush");
+        else glass.Background = new SolidColorBrush((Color)FindResource("PanelSolidColor"));
     }
 
     public static bool ReduceMotion { get; set; }
@@ -40,8 +50,8 @@ public partial class MainWindow : Window
             var source = PresentationSource.FromVisual(this);
             double sx = source?.CompositionTarget?.TransformFromDevice.M11 ?? 1, sy = source?.CompositionTarget?.TransformFromDevice.M22 ?? 1;
             var wa = screen.WorkingArea;
-            Left = wa.Right * sx - ActualWidth + 4;
-            Top = wa.Bottom * sy - ActualHeight + 4;
+            Left = wa.Right * sx - ActualWidth - 12;
+            Top = wa.Bottom * sy - ActualHeight - 12;
         });
     }
 
@@ -68,16 +78,17 @@ public partial class MainWindow : Window
         _hiding = false;
         if (!IsVisible)
         {
-            Opacity = 0;
+            shell.Opacity = 0;
             Show();
             UpdateLayout();
         }
         position();
         Activate();
-        if (ReduceMotion) { BeginAnimation(OpacityProperty, null); Opacity = 1; return; }
+        if (ReduceMotion) { shell.BeginAnimation(OpacityProperty, null); shell.Opacity = 1; return; }
         var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-        BeginAnimation(OpacityProperty, new DoubleAnimation(1, TimeSpan.FromSeconds(0.18)));
-        shellSlide.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty, new DoubleAnimation(14, 0, TimeSpan.FromSeconds(0.24)) { EasingFunction = ease });
+        // the content fades and slides up 20 px (the window itself is not layered, so its Opacity cannot animate)
+        shell.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromSeconds(0.3)));
+        shellSlide.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty, new DoubleAnimation(20, 0, TimeSpan.FromSeconds(0.4)) { EasingFunction = ease });
     }
 
     public void AnimatedHide()
@@ -87,7 +98,7 @@ public partial class MainWindow : Window
         _hiding = true;
         var fade = new DoubleAnimation(0, TimeSpan.FromSeconds(0.14));
         fade.Completed += (_, _) => { if (_hiding) { Hide(); _hiding = false; } };
-        BeginAnimation(OpacityProperty, fade);
+        shell.BeginAnimation(OpacityProperty, fade);
         shellSlide.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty, new DoubleAnimation(0, 10, TimeSpan.FromSeconds(0.14)));
     }
 
@@ -100,10 +111,10 @@ public partial class MainWindow : Window
     {
         var fg = _vm.StatusKind switch
         {
-            StatusKind.Good => (Color)FindResource("AccentColor"),
-            StatusKind.Warn => (Color)ColorConverter.ConvertFromString("#FFFFC857"),
-            StatusKind.Bad => (Color)ColorConverter.ConvertFromString("#FFFF6B6B"),
-            _ => (Color)ColorConverter.ConvertFromString("#FF8E9AAF"),
+            StatusKind.Good => (Color)FindResource("BatteryColor"),
+            StatusKind.Warn => (Color)FindResource("WarnColor"),
+            StatusKind.Bad => (Color)FindResource("BadColor"),
+            _ => ((SolidColorBrush)FindResource("SubtleTextBrush")).Color,
         };
         var bg = Color.FromArgb(0x1F, fg.R, fg.G, fg.B);
         if (animate)

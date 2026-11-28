@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Light palette: Apple grays #f5f5f7 / #e8e8ed / #d2d2d7 / #86868b / #6e6e73 / #1d1d1f, white cards, system blue. -->
+    <Color x:Key="PanelColor">#E6F5F5F7</Color>          <!-- translucent: lets the acrylic backdrop show through -->
+    <Color x:Key="PanelSolidColor">#FFF5F5F7</Color>
+    <Color x:Key="CardColor">#FFFFFFFF</Color>
+    <Color x:Key="CardHoverColor">#FFE8E8ED</Color>
+    <Color x:Key="AccentColor">#FF0071E3</Color>
+    <Color x:Key="ActiveColor">#FF0071E3</Color>
+    <Color x:Key="ActiveGlowColor">#FF0071E3</Color>
+    <Color x:Key="BatteryColor">#FF34C759</Color>
+    <Color x:Key="WarnColor">#FFFF9500</Color>
+    <Color x:Key="BadColor">#FFFF3B30</Color>
+    <Color x:Key="HeroTopColor">#FFFFFFFF</Color>
+    <Color x:Key="HeroBottomColor">#FFE8E8ED</Color>
+
+    <SolidColorBrush x:Key="PanelBrush" Color="#E6F5F5F7" />
+    <SolidColorBrush x:Key="CardBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="CardHoverBrush" Color="#FFE8E8ED" />
+    <SolidColorBrush x:Key="StrokeBrush" Color="#14000000" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#FF0071E3" />
+    <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="WarnBrush" Color="#FFFF9500" />
+    <SolidColorBrush x:Key="BadBrush" Color="#FFFF3B30" />
+    <SolidColorBrush x:Key="GoodBrush" Color="#FF34C759" />
+    <SolidColorBrush x:Key="TextBrush" Color="#FF1D1D1F" />
+    <SolidColorBrush x:Key="SubtleTextBrush" Color="#FF6E6E73" />
+    <SolidColorBrush x:Key="LabelBrush" Color="#FF86868B" />
+    <SolidColorBrush x:Key="ActiveBrush" Color="#FF0071E3" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#0F000000" />
+    <SolidColorBrush x:Key="PressedBrush" Color="#1F000000" />
+    <SolidColorBrush x:Key="TrackBrush" Color="#1A000000" />
+    <SolidColorBrush x:Key="ModeIdleBrush" Color="#FFE8E8ED" />
+    <SolidColorBrush x:Key="SeparatorBrush" Color="#1A000000" />
+    <SolidColorBrush x:Key="PrimaryButtonBrush" Color="#FF1D1D1F" />
+    <SolidColorBrush x:Key="PrimaryButtonTextBrush" Color="#FFFFFFFF" />
+    <!-- panel tint over the Windows 11 acrylic backdrop -->
+    <SolidColorBrush x:Key="GlassBrush" Color="#B3F5F5F7" />
+</ResourceDictionary>

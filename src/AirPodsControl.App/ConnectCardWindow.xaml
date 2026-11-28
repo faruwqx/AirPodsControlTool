@@ -11,7 +11,7 @@
         <Grid.RenderTransform>
             <TranslateTransform x:Name="shellSlide" />
         </Grid.RenderTransform>
-        <Border CornerRadius="30" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
+        <Border CornerRadius="30" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
             <Border.Effect>
                 <DropShadowEffect BlurRadius="30" ShadowDepth="6" Opacity="0.55" Color="Black" />
             </Border.Effect>
@@ -20,20 +20,20 @@
         <StackPanel Margin="22,16,22,22">
             <Grid>
                 <StackPanel HorizontalAlignment="Center">
-                    <TextBlock Text="{Binding DeviceName}" FontSize="19" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"
+                    <TextBlock Text="{Binding DeviceName}" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"
                                HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="280" />
-                    <TextBlock x:Name="subtitle" Text="Connected" FontSize="12" Foreground="{StaticResource SubtleTextBrush}"
+                    <TextBlock x:Name="subtitle" Text="Connected" FontSize="12" Foreground="{DynamicResource SubtleTextBrush}"
                                HorizontalAlignment="Center" Margin="0,2,0,0" />
                 </StackPanel>
                 <Button Style="{StaticResource IconButton}" Content="&#xE711;" ToolTip="Close" Click="Close_Click"
                         HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-4,-10,0" />
             </Grid>
 
-            <Border CornerRadius="20" Margin="0,14,0,0" Height="180" BorderBrush="#10FFFFFF" BorderThickness="1" ClipToBounds="True">
+            <Border CornerRadius="20" Margin="0,14,0,0" Height="180" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" ClipToBounds="True">
                 <Border.Background>
                     <RadialGradientBrush Center="0.5,0.45" RadiusX="0.7" RadiusY="0.8">
-                        <GradientStop Color="#FF232A38" Offset="0" />
-                        <GradientStop Color="#FF141924" Offset="1" />
+                        <GradientStop Color="{DynamicResource HeroTopColor}" Offset="0" />
+                        <GradientStop Color="{DynamicResource HeroBottomColor}" Offset="1" />
                     </RadialGradientBrush>
                 </Border.Background>
                 <c:AirPodsVisual x:Name="visual" Margin="10,10,10,6" Shape="{Binding Shape}" Mode="{Binding ActiveMode}" />
@@ -46,15 +46,15 @@
             </UniformGrid>
 
             <Button x:Name="done" Content="Done" Click="Close_Click" Margin="0,16,0,0" Height="40" Cursor="Hand"
-                    Foreground="#FF0B1220" FontSize="14" FontWeight="SemiBold">
+                    Foreground="{DynamicResource PrimaryButtonTextBrush}" FontSize="14" FontWeight="SemiBold">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
-                        <Border x:Name="bd" CornerRadius="20" Background="{StaticResource TextBrush}">
+                        <Border x:Name="bd" CornerRadius="20" Background="{DynamicResource PrimaryButtonBrush}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#FFFFFFFF" />
+                                <Setter TargetName="bd" Property="Opacity" Value="0.85" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>

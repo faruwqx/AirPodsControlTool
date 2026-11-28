@@ -58,6 +58,11 @@ public partial class App : Application
         DispatcherUnhandledException += (_, ex) => { _log.Error("UI exception", ex.Exception); ex.Handled = true; };
         TaskScheduler.UnobservedTaskException += (_, ex) => { _log.Error("Unobserved task exception", ex.Exception); ex.SetObserved(); };
 
+        // light/dark palette follows Windows; --theme light|dark forces one (diagnostic snapshots)
+        ThemeService.Start(this);
+        int ti = Array.IndexOf(e.Args, "--theme");
+        if (ti >= 0 && ti + 1 < e.Args.Length) ThemeService.Force(this, e.Args[ti + 1] == "light");
+
         _settings.Load();
         var s = _settings.Current;
 

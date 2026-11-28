@@ -5,30 +5,30 @@
         WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen" FontFamily="{StaticResource UiFont}" ShowInTaskbar="True">
     <Grid Margin="16">
-        <Border CornerRadius="20" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
+        <Border CornerRadius="20" Background="{DynamicResource PanelBrush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
             <Border.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.5" /></Border.Effect>
         </Border>
         <StackPanel Margin="22,16,22,20">
             <Grid MouseLeftButtonDown="Drag">
                 <StackPanel>
-                    <TextBlock Text="Driverless mode" FontFamily="{StaticResource MonoFont}" FontSize="15" Foreground="{StaticResource TextBrush}" />
-                    <TextBlock Text="WSL2 + usbipd · no Test Mode · no Secure Boot change · no driver" FontSize="11" Foreground="{StaticResource LabelBrush}" Margin="0,3,0,0" />
+                    <TextBlock Text="Driverless mode" FontFamily="{StaticResource MonoFont}" FontSize="15" Foreground="{DynamicResource TextBrush}" />
+                    <TextBlock Text="WSL2 + usbipd · no Test Mode · no Secure Boot change · no driver" FontSize="11" Foreground="{DynamicResource LabelBrush}" Margin="0,3,0,0" />
                 </StackPanel>
                 <Button Style="{StaticResource IconButton}" Content="&#xE711;" HorizontalAlignment="Right" VerticalAlignment="Top" Click="Close_Click" />
             </Grid>
 
-            <TextBlock Margin="0,14,0,0" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource TextBrush}" LineHeight="18">
+            <TextBlock Margin="0,14,0,0" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextBrush}" LineHeight="18">
                 For each mode switch, AirPods Control hands your USB Bluetooth adapter to a tiny Alpine Linux (WSL2) for a few
                 seconds, sends the AAP command there (L2CAP 0x1001) and gives the adapter back to Windows.
-                <Run Foreground="#FFFFC857">While that happens Windows has no Bluetooth: audio stops for roughly 10–20 seconds and the AirPods reconnect.</Run>
+                <Run Foreground="{DynamicResource WarnBrush}">While that happens Windows has no Bluetooth: audio stops for roughly 10–20 seconds and the AirPods reconnect.</Run>
             </TextBlock>
-            <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" FontSize="11.5" Foreground="{StaticResource SubtleTextBrush}" LineHeight="17">
+            <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" FontSize="11.5" Foreground="{DynamicResource SubtleTextBrush}" LineHeight="17">
                 Setup downloads Alpine minirootfs (~4 MB, SHA-256 checked) and BlueZ + Python (~40 MB) into a separate WSL distribution
                 'airpods-bridge', installs usbipd-win (GPL-3.0, via winget) if missing, and asks once for administrator rights to share
                 the adapter with usbipd and to copy only these AirPods' pairing key into that Linux distribution.
                 Remove deletes the distribution (and the key) and un-shares the adapter.
             </TextBlock>
-            <TextBlock x:Name="deviceText" Margin="0,10,0,0" FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{StaticResource LabelBrush}" />
+            <TextBlock x:Name="deviceText" Margin="0,10,0,0" FontFamily="{StaticResource MonoFont}" FontSize="11.5" Foreground="{DynamicResource LabelBrush}" />
 
             <ItemsControl x:Name="stepsList" Margin="0,14,0,0">
                 <ItemsControl.ItemTemplate>
@@ -40,8 +40,8 @@
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="{Binding Glyph}" Foreground="{Binding GlyphBrush}" FontFamily="{StaticResource IconFont}" FontSize="13" Margin="0,2,0,0" />
                             <StackPanel Grid.Column="1">
-                                <TextBlock Text="{Binding Title}" Foreground="{StaticResource TextBrush}" FontSize="12.5" TextWrapping="Wrap" />
-                                <TextBlock Text="{Binding Detail}" Foreground="{StaticResource SubtleTextBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,2,0,0"
+                                <TextBlock Text="{Binding Title}" Foreground="{DynamicResource TextBrush}" FontSize="12.5" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource SubtleTextBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,2,0,0"
                                            Visibility="{Binding HasDetail}" />
                             </StackPanel>
                         </Grid>
@@ -49,8 +49,8 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <ProgressBar x:Name="busyBar" IsIndeterminate="True" Height="3" Margin="0,4,0,0" BorderThickness="0" Background="#22FFFFFF"
-                         Foreground="{StaticResource AccentBrush}" Visibility="Collapsed" />
+            <ProgressBar x:Name="busyBar" IsIndeterminate="True" Height="3" Margin="0,4,0,0" BorderThickness="0" Background="{DynamicResource TrackBrush}"
+                         Foreground="{DynamicResource AccentBrush}" Visibility="Collapsed" />
 
             <WrapPanel HorizontalAlignment="Right" Margin="0,16,0,0">
                 <Button x:Name="removeBtn" Style="{StaticResource LinkButton}" Content="Remove driverless mode" Click="Remove_Click" Margin="0,0,8,6" />
