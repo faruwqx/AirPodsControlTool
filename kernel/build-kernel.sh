@@ -19,12 +19,21 @@ JOBS=$(nproc)
 log() { echo "== $(date +%H:%M:%S) $*"; }
 
 apk add --no-cache build-base bc bison flex openssl-dev elfutils-dev perl python3 git linux-headers \
-    ncurses-dev pahole zstd xz diffutils findutils tar coreutils e2fsprogs qemu-img util-linux kmod bash >/dev/null
+    ncurses-dev pahole zstd xz diffutils findutils tar coreutils e2fsprogs qemu-img util-linux kmod bash curl >/dev/null
 
 if [ ! -d "$SRC/.git" ]; then
-    log "clone $TAG"
     mkdir -p /build
-    git clone --depth 1 -b "$TAG" https://github.com/microsoft/WSL2-Linux-Kernel.git "$SRC"
+    rm -rf "$SRC"
+    # A shallow git clone streams ~250 MB in one connection and dies when it drops; the tag tarball can be resumed.
+    log "download $TAG (tarball)"
+    TGZ=/build/$TAG.tar.gz
+    curl -fL --retry 10 --retry-all-errors --retry-delay 5 -C - -o "$TGZ" \
+        "https://github.com/microsoft/WSL2-Linux-Kernel/archive/refs/tags/$TAG.tar.gz"
+    mkdir -p "$SRC"
+    tar -xzf "$TGZ" -C "$SRC" --strip-components=1
+    rm -f "$TGZ"
+    # a local repository so the "revert to the tag" step below and git apply keep working
+    ( cd "$SRC" && git init -q && git add -A && git -c user.name=build -c user.email=build@localhost commit -q -m "$TAG" )
 fi
 cd "$SRC"
 # revert sources to the tag (build outputs are kept, so a re-run is incremental)
